@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Ascent — A Journey to Job-Ready</title>
+<meta name="description" content="A scrollytelling ascent from freshman doubt to job-ready summit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a0e14;
+    --paper:#f4efe4;
+    --amber:#ffb066;
+    --ice:#bfe4ff;
+    --line: rgba(244,239,228,0.28);
+    --scrim-a: rgba(6,10,18,0.05);
+    --scrim-b: rgba(6,10,18,0.62);
+  }
+  *,*::before,*::after{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:#0a0e14;
+    color:var(--paper);
+    font-family:'Fraunces', Georgia, serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--amber); color:#1a1204; }
+
+  /* ---------- fixed visual stage ---------- */
+  .stage{
+    position:fixed; inset:0;
+    width:100vw; height:100vh;
+    overflow:hidden;
+    z-index:1;
+  }
+  .bg-layer{
+    position:absolute; inset:0;
+    will-change:opacity, transform;
+    opacity:0;
+  }
+  .bg-layer .sky{ position:absolute; inset:-4% -4%; }
+  .bg-layer .mountain-svg{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .bg-layer .grade{ position:absolute; inset:0; mix-blend-mode:soft-light; pointer-events:none; }
+  .bg-layer .vignette{ position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(120% 90% at 50% 30%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.45) 100%); }
+  .bg-layer .whiteout{ position:absolute; inset:0; background:#dfe6ec; opacity:0; pointer-events:none; }
+  .fg-layer{ position:absolute; inset:0; pointer-events:none; will-change:transform; }
+  .fg-layer svg{ position:absolute; inset:0; width:100%; height:100%; }
+
+  .lightning{ position:absolute; inset:0; background:#eef4fb; opacity:0; pointer-events:none;
+    animation:flash 6.5s ease-in-out infinite; }
+  @keyframes flash{
+    0%,91%,100%{ opacity:0; }
+    92%{ opacity:0.55; }
+    92.6%{ opacity:0.05; }
+    93.2%{ opacity:0.4; }
+    94%{ opacity:0; }
+  }
+  .aurora{ position:absolute; inset:-10% -10%; pointer-events:none; mix-blend-mode:screen;
+    background:conic-gradient(from 200deg at 50% 0%, rgba(120,220,190,0) 0deg, rgba(120,220,190,0.22) 60deg, rgba(150,190,255,0.18) 140deg, rgba(120,220,190,0) 220deg);
+    animation:auroraShift 22s ease-in-out infinite alternate;
+    opacity:0.7;
+  }
+  @keyframes auroraShift{
+    0%{ transform:translateX(-4%) rotate(0deg); }
+    100%{ transform:translateX(4%) rotate(3deg); }
+  }
+  .flare{ position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen;
+    background:conic-gradient(from 0deg at 50% 18%, rgba(255,230,180,0.16), rgba(255,230,180,0) 8%, rgba(255,230,180,0.1) 16%, rgba(255,230,180,0) 24%, rgba(255,230,180,0.14) 32%, rgba(255,230,180,0) 40%, rgba(255,230,180,0.1) 52%, rgba(255,230,180,0) 64%, rgba(255,230,180,0.12) 78%, rgba(255,230,180,0) 90%);
+    animation:flareSpin 60s linear infinite;
+  }
+  @keyframes flareSpin{ from{ transform:rotate(0deg);} to{ transform:rotate(360deg);} }
+
+  .particles{ position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+  .particle{ position:absolute; border-radius:50%; }
+  .particle.mist{ background:rgba(255,255,255,0.5); filter:blur(6px); animation:driftMist linear infinite; }
+  .particle.dust{ background:rgba(255,244,214,0.6); filter:blur(0.5px); animation:driftMist linear infinite; }
+  .particle.snow{ background:rgba(255,255,255,0.85); animation:fallSnow linear infinite; }
+  .particle.snowheavy{ background:rgba(255,255,255,0.95); animation:fallSnowHeavy linear infinite; }
+  .particle.star{ background:#fff; animation:twinkle ease-in-out infinite; }
+  .particle.ember{ background:radial-gradient(circle, #ffe2a8 0%, #ffb066 60%, rgba(255,176,102,0) 75%); animation:floatEmber ease-in-out infinite; }
+  .particle.ice{ background:rgba(215,238,255,0.9); animation:fallSnow linear infinite; }
+
+  @keyframes driftMist{
+    0%{ transform:translateX(-6vw) translateY(0); }
+    50%{ transform:translateX(6vw) translateY(-1.5vh); }
+    100%{ transform:translateX(-6vw) translateY(0); }
+  }
+  @keyframes fallSnow{
+    0%{ transform:translate(0,-10vh) translateX(0); opacity:0; }
+    10%{ opacity:1; }
+    100%{ transform:translate(6vw,110vh) translateX(0); opacity:0.9; }
+  }
+  @keyframes fallSnowHeavy{
+    0%{ transform:translate(-4vw,-10vh); opacity:0; }
+    8%{ opacity:1; }
+    100%{ transform:translate(14vw,112vh); opacity:0.95; }
+  }
+  @keyframes twinkle{
+    0%,100%{ opacity:0.15; }
+    50%{ opacity:1; }
+  }
+  @keyframes floatEmber{
+    0%{ transform:translate(0,10vh) scale(0.6); opacity:0; }
+    15%{ opacity:1; }
+    100%{ transform:translate(3vw,-60vh) scale(1.1); opacity:0; }
+  }
+
+  /* ---------- text stage ---------- */
+  .text-stage{ position:fixed; inset:0; z-index:3; pointer-events:none; }
+  .text-layer{
+    position:absolute; left:0; right:0; top:0; bottom:0;
+    display:flex; align-items:flex-end;
+    padding: 0 7vw 12vh;
+    opacity:0;
+    pointer-events:none;
+    will-change:opacity;
+  }
+  .text-layer.active{ pointer-events:auto; }
+  .text-layer .panel{
+    position:relative;
+    max-width:640px;
+    padding: 2.2rem 2.4rem 2.4rem;
+    border-left:1px solid var(--line);
+  }
+  .text-layer .panel::before{
+    content:"";
+    position:absolute; left:-2px; right:-2.5rem; top:-2rem; bottom:-2rem;
+    background:linear-gradient(90deg, var(--scrim-b) 0%, rgba(6,10,18,0.38) 55%, rgba(6,10,18,0) 100%);
+    z-index:-1;
+    filter:blur(0.3px);
+  }
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--amber);
+    display:flex; align-items:center; gap:0.6em;
+    margin:0 0 0.9rem;
+  }
+  .eyebrow .idx{ color:var(--ice); opacity:0.8; }
+  .eyebrow::after{ content:""; flex:1; height:1px; background:var(--line); }
+  .lines p{
+    margin:0 0 0.35em;
+    font-weight:400;
+    font-size:clamp(1.35rem, 2.6vw, 2.15rem);
+    line-height:1.28;
+    letter-spacing:0.002em;
+    opacity:0.85; transform:translateY(16px);
+    transition:opacity .6s cubic-bezier(.2,.7,.25,1), transform .6s cubic-bezier(.2,.7,.25,1);
+  }
+  .lines p:nth-of-type(1){ transition-delay:.03s; }
+  .lines p:nth-of-type(2){ transition-delay:.12s; }
+  .lines p:nth-of-type(3){ transition-delay:.21s; }
+  .lines p:nth-of-type(4){ transition-delay:.30s; }
+  .lines p:nth-of-type(5){ transition-delay:.39s; }
+  .lines p em{ font-style:italic; color:var(--amber); }
+  .text-layer.active .lines p{ opacity:1; transform:translateY(0); }
+  .text-layer:not(.active) .lines p{ transition-delay:0s !important; }
+
+  /* ---------- scroll spacers ---------- */
+  .scroller{ position:relative; z-index:2; }
+  .spacer{ height:150vh; }
+  .spacer:last-of-type{ height:100vh; }
+
+  /* ---------- side rail (signature element) ---------- */
+  .rail{
+    position:fixed; right:22px; top:50%; transform:translateY(-50%);
+    z-index:5; width:34px; height:46vh; max-height:400px;
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+  }
+  .rail svg{ width:100%; height:100%; }
+  .rail .altlabel{
+    font-family:'Space Mono', monospace; font-size:0.62rem; letter-spacing:0.08em;
+    color:var(--ice); writing-mode:vertical-rl; text-orientation:mixed;
+    opacity:0.85; white-space:nowrap;
+  }
+  .rail .count{
+    font-family:'Space Mono', monospace; font-size:0.68rem; color:var(--amber);
+  }
+
+  .topbar{
+    position:fixed; top:0; left:0; right:0; z-index:6;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1.4rem 2rem; pointer-events:none;
+    font-family:'Space Mono', monospace; font-size:0.68rem; letter-spacing:0.12em;
+    color:var(--paper); opacity:0.85; text-transform:uppercase;
+  }
+  .topbar .mark{ display:flex; align-items:center; gap:0.6em; }
+  .topbar .mark .dot{ width:6px; height:6px; border-radius:50%; background:var(--amber); }
+
+  .progress-track{ position:fixed; left:0; top:0; height:2px; width:100%; background:rgba(255,255,255,0.08); z-index:7; }
+  .progress-fill{ height:100%; width:0%; background:linear-gradient(90deg,var(--ice),var(--amber)); transition:width .1s linear; }
+
+  .scroll-cue{
+    position:fixed; left:50%; bottom:26px; transform:translateX(-50%);
+    z-index:6; font-family:'Space Mono', monospace; font-size:0.62rem;
+    letter-spacing:0.14em; text-transform:uppercase; color:var(--paper); opacity:0.7;
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+    transition:opacity .5s ease;
+  }
+  .scroll-cue .chevron{ width:9px; height:9px; border-right:1px solid var(--paper); border-bottom:1px solid var(--paper); transform:rotate(45deg); animation:bob 1.8s ease-in-out infinite; }
+  @keyframes bob{ 0%,100%{ transform:translateY(0) rotate(45deg);} 50%{ transform:translateY(6px) rotate(45deg);} }
+
+  /* ---------- reduced motion fallback ---------- */
+  .static-fallback{ display:none; }
+  @media (prefers-reduced-motion: reduce){
+    .stage, .text-stage, .rail, .scroll-cue, .progress-track{ display:none !important; }
+    .scroller{ display:none !important; }
+    .static-fallback{ display:block; }
+    .static-fallback section{
+      min-height:100vh; display:flex; align-items:flex-end;
+      padding: 8vh 7vw; position:relative; background-size:cover; background-position:center;
+    }
+    .static-fallback .panel{ max-width:640px; padding:2rem 2.2rem; border-left:1px solid var(--line);
+      background:linear-gradient(90deg, rgba(6,10,18,0.62), rgba(6,10,18,0.15)); }
+    .static-fallback .lines p{ margin:0 0 0.35em; font-size:clamp(1.3rem,2.4vw,2rem); line-height:1.3;
+      opacity:1 !important; transform:none !important; transition:none !important; }
+    .static-fallback .eyebrow{ font-family:'Space Mono',monospace; font-size:0.72rem; letter-spacing:0.14em; color:var(--amber); text-transform:uppercase; margin-bottom:0.8rem; }
+  }
+
+  @media (max-width: 760px){
+    .spacer{ height:120vh; }
+    .text-layer{ padding:0 6vw 10vh; align-items:flex-end; }
+    .text-layer .panel{ padding:1.4rem 1.4rem 1.6rem; max-width:100%; }
+    .lines p{ font-size:clamp(1.12rem, 4.6vw, 1.6rem); }
+    .rail{ width:22px; right:10px; height:34vh; }
+    .topbar{ padding:1rem 1.2rem; font-size:0.6rem; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="topbar">
+    <div class="mark"><span class="dot"></span> The Ascent</div>
+    <div class="count" id="topCount">01 / 08</div>
+  </div>
+
+  <!-- fixed visual + text stage -->
+  <div class="stage" id="stage"></div>
+  <div class="text-stage" id="textStage"></div>
+
+  <div class="rail" aria-hidden="true">
+    <svg viewBox="0 0 40 400" preserveAspectRatio="none">
+      <polyline id="railProfile" points="2,398 6,360 4,320 12,300 10,260 20,230 16,190 26,160 22,120 32,90 28,50 20,4"
+        fill="none" stroke="rgba(244,239,228,0.35)" stroke-width="2"/>
+      <circle id="railDot" cx="20" cy="398" r="5" fill="#ffb066"/>
+    </svg>
+  </div>
+
+  <div class="scroll-cue" id="scrollCue">Scroll to climb <div class="chevron"></div></div>
+
+  <!-- scroll-driving spacers -->
+  <div class="scroller" id="scroller">
+    <div class="spacer" data-scene="0"></div>
+    <div class="spacer" data-scene="1"></div>
+    <div class="spacer" data-scene="2"></div>
+    <div class="spacer" data-scene="3"></div>
+    <div class="spacer" data-scene="4"></div>
+    <div class="spacer" data-scene="5"></div>
+    <div class="spacer" data-scene="6"></div>
+    <div class="spacer" data-scene="7"></div>
+  </div>
+
+  <!-- static, no-motion fallback -->
+  <main class="static-fallback" id="staticFallback"></main>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- Scene data ---------------- */
+  const SCENES = [
+    { key:"foothill", alt:"1,200M · DAWN", title:"The Foothill",
+      sky:["#ffdca6","#ffb27b","#e98a72","#7f97b6","#57708f"],
+      rock:["#6b5a4a","#5a4a3c","#3e332a"], snow:"#fbe9d3", snowLine:0.86, amp:34, jitter:0.35, seed:11,
+      particle:"mist", pCount:16, warmth:0.55, birds:true,
+      lines:["The mountain looks impossibly tall from here.","She unpacks her hopes, and her doubts,","in the same small backpack.","This is the first day of college."] },
+
+    { key:"easypath", alt:"1,450M · MORNING", title:"The Easy Path",
+      sky:["#8fd0f5","#a9def8","#cdeefc","#eef8ff","#eef8ff"],
+      rock:["#5f7a4f","#4d6640","#37492e"], snow:"#ffffff", snowLine:0.93, amp:26, jitter:0.3, seed:22,
+      particle:"dust", pCount:14, warmth:0.15, birds:true,
+      lines:["The path is wide and kind here.","New friends. Easy lectures.","Long afternoons that feel endless.","For a while, climbing feels like walking."] },
+
+    { key:"windrises", alt:"1,900M · OVERCAST", title:"The Wind Rises",
+      sky:["#9aa5ab","#a7b1b6","#b9c1c5","#c9d0d3","#cfd6d8"],
+      rock:["#5a5f63","#494e52","#33373a"], snow:"#e8edef", snowLine:0.72, amp:46, jitter:0.55, seed:33,
+      particle:"snow", pCount:26, warmth:0, fog:true, crevasse:true,
+      lines:["The fog comes in without warning.","A subject she doesn't understand.","A grade lower than she'd hoped for.","Her boots slip, for the first time."] },
+
+    { key:"gear", alt:"2,600M · CLEARING", title:"Gathering Gear",
+      sky:["#9db9cc","#b7cddb","#d3e3e9","#f0e6d2","#f7ecd8"],
+      rock:["#5f6a68","#4c5654","#333c3a"], snow:"#eef4f2", snowLine:0.68, amp:52, jitter:0.5, seed:44,
+      particle:"snow", pCount:14, warmth:0.35, ledge:true, flags:true,
+      lines:["She stops. She looks at what she's carrying.","A rope of discipline.","An axe of skill, sharpened daily.","A jacket woven from small habits, repeated.","Heavier now, but ready."] },
+
+    { key:"storm", alt:"3,100M · WHITEOUT", title:"The Storm",
+      sky:["#22262c","#2c3038","#383d45","#454b53","#4c525a"],
+      rock:["#2b2e33","#212327","#16171a"], snow:"#c7cdd2", snowLine:0.5, amp:74, jitter:0.7, seed:55,
+      particle:"snowheavy", pCount:55, warmth:0, whiteout:0.28, lightning:true,
+      lines:["This is where most people turn back.","Visibility: almost nothing.","Legs: almost nothing left.","She can't see the summit.","She can still see the next step."] },
+
+    { key:"night", alt:"3,800M · 2:14 AM", title:"Night Ascent",
+      sky:["#050818","#0a1128","#0e1a38","#121f3f","#0c1530"],
+      rock:["#131a2a","#0e1420","#090c16"], snow:"#31456a", snowLine:0.55, amp:60, jitter:0.55, seed:66,
+      particle:"star", pCount:95, warmth:0, headlamp:true, aurora:true,
+      lines:["Everyone else is asleep.","One small light moves up the dark rock.","Another late night. Another bug fixed.","Another idea, finally clicking."] },
+
+    { key:"wall", alt:"4,400M · THE WALL", title:"The Final Wall",
+      sky:["#0e2233","#123049","#16405d","#1c4f70","#e9f3fa"],
+      rock:["#173142","#0f2130","#0a161f"], snow:"#dff1fb", snowLine:0.3, amp:96, jitter:0.4, seed:77,
+      particle:"ice", pCount:34, warmth:0, topLight:true, crevasse:true, flare:true,
+      lines:["The ice goes straight up from here.","One interview. One conversation.","Everything she's built comes down to this hour."] },
+
+    { key:"summit", alt:"4,509M · SUMMIT", title:"The Summit",
+      sky:["#ffdca0","#ffc88a","#ffb877","#fff0d2","#fff8ea"],
+      rock:["#caa46f","#b98e57","#8f6a3d"], snow:"#fff6e6", snowLine:0.2, amp:38, jitter:0.3, seed:88,
+      particle:"ember", pCount:34, warmth:0.8, panorama:true, flare:true, birds:true,
+      lines:["The offer arrives like a break in the clouds.","But the summit was never the job.","It was everyone she had to become","to reach it."] },
+  ];
+
+  const N = SCENES.length;
+  const stage = document.getElementById('stage');
+  const textStage = document.getElementById('textStage');
+
+  /* ---------------- procedural mountain ridge ---------------- */
+  function rng(seed){
+    let s = seed % 2147483647; if (s<=0) s+=2147483646;
+    return function(){ s = (s*16807) % 2147483647; return (s-1)/2147483646; };
+  }
+  function ridgePath(seed, amp, jitter, baseY, w, points, peakBias){
+    const rand = rng(seed);
+    let d = `M0,${baseY+40} `;
+    const step = w/points;
+    let pts = [];
+    for(let i=0;i<=points;i++){
+      const x = i*step;
+      const t = i/points;
+      const peak = Math.sin(t*Math.PI) * amp * peakBias;
+      const noise = (rand()-0.5)*2*amp*jitter;
+      const y = baseY - peak - noise;
+      pts.push([x,y]);
+    }
+    pts.forEach(p=> d += `L${p[0].toFixed(1)},${p[1].toFixed(1)} `);
+    d += `L${w},${baseY+40} L0,${baseY+40} Z`;
+    return {d, pts};
+  }
+
+  function buildSceneSVG(scene, idx){
+    const W = 1000, H = 640;
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS,"svg");
+    svg.setAttribute("class","mountain-svg");
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.setAttribute("preserveAspectRatio","xMidYMax slice");
+
+    // far / mid / near ridges, steeper + higher amplitude with scene index
+    const layers = [
+      { baseY:H*0.66, amp:scene.amp*0.55, jitter:scene.jitter*0.6, seedOff:1, peakBias:0.9, color:scene.rock[0], cls:"far" },
+      { baseY:H*0.80, amp:scene.amp*0.8,  jitter:scene.jitter*0.8, seedOff:2, peakBias:1.05, color:scene.rock[1], cls:"mid" },
+      { baseY:H*0.98, amp:scene.amp*1.15, jitter:scene.jitter,     seedOff:3, peakBias:1.15, color:scene.rock[2], cls:"near" },
+    ];
+
+    layers.forEach((L,li)=>{
+      const {d, pts} = ridgePath(scene.seed+L.seedOff, L.amp, L.jitter, L.baseY, W, 14, L.peakBias);
+      const path = document.createElementNS(svgNS,"path");
+      path.setAttribute("d", d);
+      path.setAttribute("fill", L.color);
+      path.setAttribute("class","ridge "+L.cls);
+      svg.appendChild(path);
+
+      // snow cap: clip near the peak region using a lighter polygon following the same ridge, offset down slightly
+      const minY = Math.min(...pts.map(p=>p[1]));
+      const range = L.baseY - minY;
+      const snowThresh = minY + range*(1-scene.snowLine);
+      let capD = `M0,${L.baseY} `;
+      pts.forEach(p=>{
+        const y = p[1] <= snowThresh ? p[1] : Math.min(L.baseY, p[1] + (snowThresh-p[1]) + 6);
+        capD += `L${p[0].toFixed(1)},${(p[1]<=snowThresh? p[1] : snowThresh+ (li*2)).toFixed(1)} `;
+      });
+      capD += `L${W},${L.baseY} Z`;
+      const cap = document.createElementNS(svgNS,"path");
+      cap.setAttribute("d", capD);
+      cap.setAttribute("fill", scene.snow);
+      cap.setAttribute("opacity", 0.9 - li*0.12);
+      cap.setAttribute("class","cap "+L.cls);
+      svg.appendChild(cap);
+    });
+
+    // trail: dashed path meandering from bottom to a point near the peak, rising as scenes advance
+    const trailStartX = 120 + (idx%3)*40;
+    const trailEndX = 560 + (idx*22);
+    const trailD = `M${trailStartX},${H} C ${trailStartX-40},${H*0.72} ${trailEndX-160},${H*0.55} ${trailEndX-40},${H*0.34} S ${trailEndX+30},${H*0.08} ${trailEndX},${H*0.02}`;
+    const trail = document.createElementNS(svgNS,"path");
+    trail.setAttribute("d", trailD);
+    trail.setAttribute("fill","none");
+    trail.setAttribute("stroke", scene.key==="night" ? "rgba(255,214,140,0.5)" : "rgba(255,255,255,0.32)");
+    trail.setAttribute("stroke-width","2.4");
+    trail.setAttribute("stroke-dasharray","2 10");
+    trail.setAttribute("stroke-linecap","round");
+    svg.appendChild(trail);
+
+    // scene-specific decoration
+    addDecoration(svg, scene, idx, W, H, {trailEndX});
+
+    return svg;
+  }
+
+  function el(svgNS, tag, attrs){
+    const e = document.createElementNS(svgNS, tag);
+    for(const k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+
+  function addDecoration(svg, scene, idx, W, H, ctx){
+    const svgNS = "http://www.w3.org/2000/svg";
+    const g = el(svgNS,"g",{class:"deco"});
+
+    // climber marker position roughly follows the trail end, nudged per scene
+    const cx = ctx.trailEndX - 6, cy = H*0.20 + (idx===0? H*0.62 : 0) - (idx*2);
+    const climberY = [H*0.90, H*0.74, H*0.60, H*0.46, H*0.40, H*0.30, H*0.20, H*0.14][idx];
+    const climberX = [140, 210, 300, 420, 470, 540, 600, 500][idx];
+
+    // === scene flourishes ===
+    if(scene.key==="foothill"){
+      // sun + soft clouds
+      g.appendChild(el(svgNS,"circle",{cx:820,cy:110,r:46,fill:"#ffe6b0",opacity:0.85}));
+      [ [120,150,70],[720,190,90],[260,230,55],[900,260,60],[40,300,50] ].forEach(c=>{
+        g.appendChild(el(svgNS,"ellipse",{cx:c[0],cy:c[1],rx:c[2],ry:c[2]*0.34,fill:"#fff",opacity:0.35}));
+      });
+    }
+    if(scene.key==="easypath"){
+      g.appendChild(el(svgNS,"circle",{cx:860,cy:90,r:40,fill:"#fff7d8",opacity:0.9}));
+      for(let i=0;i<8;i++){
+        g.appendChild(el(svgNS,"ellipse",{cx:60+i*120+Math.random()*30, cy:H-30-Math.random()*20, rx:26, ry:9, fill:"#6f9a4d", opacity:0.5}));
+      }
+      [ [200,140,60],[640,110,80] ].forEach(c=>{
+        g.appendChild(el(svgNS,"ellipse",{cx:c[0],cy:c[1],rx:c[2],ry:c[2]*0.3,fill:"#fff",opacity:0.4}));
+      });
+    }
+    if(scene.key==="windrises"){
+      for(let i=0;i<5;i++){
+        g.appendChild(el(svgNS,"ellipse",{cx:100+i*200, cy:H*0.46+ i*20, rx:190, ry:44, fill:"#c7d0d3", opacity:0.3}));
+      }
+      // wind streaks
+      for(let i=0;i<6;i++){
+        g.appendChild(el(svgNS,"path",{d:`M${20+i*170},${H*0.3+i*10} q40,-6 90,4`, stroke:"#eef2f3", "stroke-width":1.2, fill:"none", opacity:0.3}));
+      }
+    }
+    if(scene.key==="gear"){
+      // rocky ledge
+      g.appendChild(el(svgNS,"rect",{x:340,y:H*0.5,width:220,height:22,rx:6,fill:"#3d4442",opacity:0.9}));
+      // climber with rope + axe (simplified)
+      g.appendChild(el(svgNS,"path",{d:`M420,${H*0.5} q30,-40 60,-4`, stroke:"#d8c48a", "stroke-width":2.4, fill:"none", opacity:0.85}));
+      g.appendChild(el(svgNS,"line",{x1:480,y1:H*0.5-6,x2:498,y2:H*0.5-46, stroke:"#cfd6d8", "stroke-width":3}));
+      // prayer-style gear flags strung across the ledge
+      g.appendChild(el(svgNS,"path",{d:`M300,${H*0.5-4} Q420,${H*0.5-26} 600,${H*0.5-4}`, stroke:"#8a97a0", "stroke-width":1.4, fill:"none", opacity:0.6}));
+      [[330,-14],[400,-22],[470,-24],[540,-16]].forEach(([dx,dy])=>{
+        g.appendChild(el(svgNS,"polygon",{points:`${dx},${H*0.5+dy} ${dx+16},${H*0.5+dy} ${dx+8},${H*0.5+dy+16}`, fill: idx%2? "#c85f4a":"#4f7ea8", opacity:0.85}));
+      });
+    }
+    if(scene.key==="storm"){
+      g.appendChild(el(svgNS,"rect",{x:0,y:0,width:W,height:H,fill:"#454b53",opacity:0.18}));
+      for(let i=0;i<7;i++){
+        g.appendChild(el(svgNS,"path",{d:`M${-40+i*160},${H*0.35+i*14} q60,10 120,-4`, stroke:"#e7ebee", "stroke-width":1.6, fill:"none", opacity:0.22}));
+      }
+    }
+    if(scene.key==="night"){
+      // headlamp glow at climber position
+      const grad = el(svgNS,"radialGradient",{id:"lamp"+idx});
+      grad.appendChild(el(svgNS,"stop",{offset:"0%","stop-color":"#ffe9b0","stop-opacity":0.95}));
+      grad.appendChild(el(svgNS,"stop",{offset:"100%","stop-color":"#ffe9b0","stop-opacity":0}));
+      const defs = el(svgNS,"defs",{}); defs.appendChild(grad); g.appendChild(defs);
+      g.appendChild(el(svgNS,"circle",{cx:climberX,cy:climberY-4,r:38,fill:`url(#lamp${idx})`}));
+      // crescent moon
+      g.appendChild(el(svgNS,"circle",{cx:150,cy:90,r:34,fill:"#f2ecd8",opacity:0.9}));
+      g.appendChild(el(svgNS,"circle",{cx:164,cy:82,r:30,fill:"#0e1a38",opacity:1}));
+    }
+    if(scene.key==="wall"){
+      // top-down light shaft
+      g.appendChild(el(svgNS,"polygon",{points:`460,0 560,0 640,${H} 380,${H}`, fill:"#eaf6ff", opacity:0.12}));
+      for(let i=0;i<4;i++){
+        g.appendChild(el(svgNS,"line",{x1:420+i*40,y1:H*0.15,x2:400+i*46,y2:H, stroke:"#dff1fb", "stroke-width":1, opacity:0.25}));
+      }
+      // fractured ice cracks across the wall
+      for(let i=0;i<5;i++){
+        const x0=300+i*90, y0=H*0.35+ (i%3)*40;
+        g.appendChild(el(svgNS,"path",{d:`M${x0},${y0} l18,26 l-10,14 l20,22 l-6,18`, stroke:"#eaf6ff", "stroke-width":1.3, fill:"none", opacity:0.35}));
+      }
+    }
+    if(scene.key==="summit"){
+      g.appendChild(el(svgNS,"circle",{cx:500,cy:150,r:130,fill:"#fff3d2",opacity:0.55}));
+      [ [100,120,110],[760,160,140],[420,90,90],[900,240,90],[20,230,70] ].forEach(c=>{
+        g.appendChild(el(svgNS,"ellipse",{cx:c[0],cy:c[1],rx:c[2],ry:c[2]*0.28,fill:"#fff",opacity:0.55}));
+      });
+    }
+    // drifting birds — small chevrons, used on a few open-sky scenes
+    if(scene.birds){
+      const n = scene.key==="summit" ? 3 : 4;
+      for(let i=0;i<n;i++){
+        const bx = 140+i*190+ (idx*17)%40, by = 60+ (i%2)*46 + (idx*9)%30;
+        g.appendChild(el(svgNS,"path",{d:`M${bx-9},${by} q9,-9 9,0 q0,-9 9,0`, stroke: scene.key==="summit"?"#5a4326":"#33404f", "stroke-width":1.6, fill:"none", opacity:0.55, "stroke-linecap":"round"}));
+      }
+    }
+
+    // climber figure (simple, consistent silhouette) — skip on wide summit panorama shot for scale
+    if(scene.key!=="summit"){
+      const cg = el(svgNS,"g",{transform:`translate(${climberX},${climberY})`});
+      cg.appendChild(el(svgNS,"rect",{x:-3,y:-2,width:6,height:14,rx:2,fill:"#1c1c1c"}));
+      cg.appendChild(el(svgNS,"circle",{cx:0,cy:-7,r:4,fill:"#1c1c1c"}));
+      if(scene.ledge) cg.appendChild(el(svgNS,"rect",{x:-6,y:9,width:5,height:6,fill:"#8a97a0"}));
+      g.appendChild(cg);
+    } else {
+      // arms-up summit figure, larger, foreground
+      const cg = el(svgNS,"g",{transform:`translate(${climberX},${climberY}) scale(1.6)`});
+      cg.appendChild(el(svgNS,"rect",{x:-3,y:0,width:6,height:15,rx:2,fill:"#1a1a1a"}));
+      cg.appendChild(el(svgNS,"circle",{cx:0,cy:-6,r:4.2,fill:"#1a1a1a"}));
+      cg.appendChild(el(svgNS,"line",{x1:0,y1:2,x2:-9,y2:-10,stroke:"#1a1a1a","stroke-width":2.4,"stroke-linecap":"round"}));
+      cg.appendChild(el(svgNS,"line",{x1:0,y1:2,x2:9,y2:-10,stroke:"#1a1a1a","stroke-width":2.4,"stroke-linecap":"round"}));
+      g.appendChild(cg);
+    }
+
+    svg.appendChild(g);
+  }
+
+  /* ---------------- foreground parallax silhouette ---------------- */
+  function buildForeground(scene, idx){
+    const W=1000, H=640;
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS,"svg");
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.setAttribute("preserveAspectRatio","xMidYMax slice");
+    const {d} = ridgePath(scene.seed+70, scene.amp*0.5, scene.jitter*1.1, H*1.02, W, 10, 0.6);
+    const path = el(svgNS,"path",{d, fill:"#05070a", opacity:0.9});
+    svg.appendChild(path);
+    // a few near-camera props flavoured by scene
+    if(scene.key==="foothill"){
+      svg.appendChild(el(svgNS,"ellipse",{cx:180,cy:H-14,rx:60,ry:14,fill:"#05070a",opacity:0.7}));
+    }
+    if(scene.key==="storm"){
+      for(let i=0;i<3;i++) svg.appendChild(el(svgNS,"ellipse",{cx:150+i*320,cy:H-20,rx:120,ry:26,fill:"#0a0c10",opacity:0.5}));
+    }
+    if(scene.key==="wall"){
+      svg.appendChild(el(svgNS,"path",{d:`M0,${H} L120,${H*0.7} L220,${H} Z`, fill:"#03060a", opacity:0.85}));
+      svg.appendChild(el(svgNS,"path",{d:`M${W},${H} L${W-140},${H*0.62} L${W-40},${H} Z`, fill:"#03060a", opacity:0.85}));
+    }
+    if(scene.key==="summit"){
+      svg.appendChild(el(svgNS,"path",{d:`M0,${H} L90,${H*0.78} L200,${H} Z`, fill:"#3b2c15", opacity:0.5}));
+      svg.appendChild(el(svgNS,"path",{d:`M${W},${H} L${W-110},${H*0.8} L${W-10},${H} Z`, fill:"#3b2c15", opacity:0.5}));
+    }
+    const wrap = document.createElement('div');
+    wrap.className = 'fg-layer';
+    wrap.appendChild(svg);
+    return wrap;
+  }
+
+  /* ---------------- particles ---------------- */
+  function buildParticles(container, scene){
+    const wrap = document.createElement('div');
+    wrap.className = 'particles';
+    const count = scene.pCount || 0;
+    for(let i=0;i<count;i++){
+      const p = document.createElement('div');
+      p.className = 'particle ' + scene.particle;
+      const size = scene.particle==='mist' ? (60+Math.random()*90) :
+                   scene.particle==='dust' ? (2+Math.random()*3) :
+                   scene.particle==='star' ? (1+Math.random()*2) :
+                   scene.particle==='ember' ? (3+Math.random()*5) : (2+Math.random()*4);
+      p.style.width = size+'px';
+      p.style.height = size+'px';
+      p.style.left = (Math.random()*100)+'%';
+      p.style.top = scene.particle==='star' ? (Math.random()*60)+'%' : (Math.random()*100)+'%';
+      const dur = scene.particle==='snowheavy' ? (2.4+Math.random()*2) :
+                  scene.particle==='snow' ? (5+Math.random()*4) :
+                  scene.particle==='star' ? (2+Math.random()*3) :
+                  scene.particle==='ember' ? (5+Math.random()*4) : (8+Math.random()*6);
+      p.style.animationDuration = dur+'s';
+      p.style.animationDelay = (Math.random()*dur)+'s';
+      if(scene.particle==='star') p.style.opacity = (0.2+Math.random()*0.8);
+      wrap.appendChild(p);
+    }
+    container.appendChild(wrap);
+  }
+
+  /* ---------------- build DOM per scene ---------------- */
+  const bgLayers = [];
+  const fgLayers = [];
+  const textLayers = [];
+
+  SCENES.forEach((scene, i)=>{
+    // background layer
+    const layer = document.createElement('div');
+    layer.className = 'bg-layer';
+    layer.dataset.scene = i;
+
+    const sky = document.createElement('div');
+    sky.className = 'sky';
+    sky.style.background = `linear-gradient(180deg, ${scene.sky.join(',')})`;
+    layer.appendChild(sky);
+
+    layer.appendChild(buildSceneSVG(scene, i));
+
+    const grade = document.createElement('div');
+    grade.className = 'grade';
+    grade.style.background = scene.warmth > 0.4
+      ? `radial-gradient(120% 90% at 50% 20%, rgba(255,190,120,${scene.warmth*0.4}), rgba(0,0,0,0))`
+      : `linear-gradient(180deg, rgba(0,20,40,0.08), rgba(0,0,0,0.18))`;
+    layer.appendChild(grade);
+
+    if(scene.whiteout){
+      const wo = document.createElement('div');
+      wo.className = 'whiteout';
+      wo.style.opacity = scene.whiteout;
+      layer.appendChild(wo);
+    }
+
+    if(scene.lightning){
+      const lg = document.createElement('div');
+      lg.className = 'lightning';
+      layer.appendChild(lg);
+    }
+    if(scene.aurora){
+      const au = document.createElement('div');
+      au.className = 'aurora';
+      layer.appendChild(au);
+    }
+    if(scene.flare){
+      const fl = document.createElement('div');
+      fl.className = 'flare';
+      layer.appendChild(fl);
+    }
+
+    const vig = document.createElement('div');
+    vig.className = 'vignette';
+    layer.appendChild(vig);
+
+    buildParticles(layer, scene);
+
+    const fg = buildForeground(scene, i);
+    layer.appendChild(fg);
+    fgLayers.push(fg);
+
+    stage.appendChild(layer);
+    bgLayers.push(layer);
+
+    // text layer
+    const tlayer = document.createElement('div');
+    tlayer.className = 'text-layer';
+    tlayer.dataset.scene = i;
+    const num = String(i+1).padStart(2,'0');
+    tlayer.innerHTML = `
+      <div class="panel">
+        <p class="eyebrow"><span class="idx">${num}</span> ${scene.title} — <span>${scene.alt}</span></p>
+        <div class="lines">${scene.lines.map(l=>`<p>${l}</p>`).join('')}</div>
+      </div>`;
+    textStage.appendChild(tlayer);
+    textLayers.push(tlayer);
+  });
+
+  /* ---------------- static fallback (reduced motion) ---------------- */
+  const staticRoot = document.getElementById('staticFallback');
+  SCENES.forEach((scene,i)=>{
+    const sec = document.createElement('section');
+    sec.style.background = `linear-gradient(180deg, ${scene.sky.join(',')})`;
+    const num = String(i+1).padStart(2,'0');
+    sec.innerHTML = `<div class="panel">
+        <p class="eyebrow">${num} · ${scene.title} — ${scene.alt}</p>
+        <div class="lines">${scene.lines.map(l=>`<p>${l}</p>`).join('')}</div>
+      </div>`;
+    staticRoot.appendChild(sec);
+  });
+
+  /* ---------------- scroll-driven engine ---------------- */
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const progressFill = document.getElementById('progressFill');
+  const topCount = document.getElementById('topCount');
+  const railDot = document.getElementById('railDot');
+  const railProfile = document.getElementById('railProfile');
+  const scrollCue = document.getElementById('scrollCue');
+  let railLen = 0;
+  try { railLen = railProfile.getTotalLength(); } catch(e){ railLen = 0; }
+
+  function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+  function smoothstep(t){ t = clamp(t,0,1); return t*t*(3-2*t); }
+
+  // Full plateau while a scene is "current" (whole background reads as changed),
+  // then a decisive but smooth (no jump-cut) crossfade into the neighbour.
+  const PLATEAU = 0.22;   // half-width of full-opacity zone
+  const FADE_END = 0.62;  // distance at which opacity reaches 0
+  function bgOpacity(ad){
+    if(ad <= PLATEAU) return 1;
+    if(ad >= FADE_END) return 0;
+    return 1 - smoothstep((ad-PLATEAU)/(FADE_END-PLATEAU));
+  }
+  // Text stays continuously visible — plateau is wider than the background's,
+  // and the fade-out zone overlaps the incoming scene's fade-in so the
+  // story never goes blank between beats.
+  const TEXT_PLATEAU = 0.30;
+  const TEXT_FADE_END = 0.66;
+  function textOpacity(ad){
+    if(ad <= TEXT_PLATEAU) return 1;
+    if(ad >= TEXT_FADE_END) return 0;
+    return 1 - smoothstep((ad-TEXT_PLATEAU)/(TEXT_FADE_END-TEXT_PLATEAU));
+  }
+
+  function update(){
+    const doc = document.documentElement;
+    const totalScrollable = Math.max(1, doc.scrollHeight - window.innerHeight);
+    const scrollY = window.scrollY || doc.scrollTop;
+    const globalP = clamp(scrollY/totalScrollable, 0, 1);
+    const sceneFloat = clamp(globalP*(N-1), 0, N-1);
+    const activeIdx = Math.round(sceneFloat);
+
+    progressFill.style.width = (globalP*100).toFixed(2)+'%';
+    topCount.textContent = String(activeIdx+1).padStart(2,'0') + ' / ' + String(N).padStart(2,'0');
+    scrollCue.style.opacity = globalP < 0.02 ? 0.7 : 0;
+
+    if(railLen){
+      const pt = railProfile.getPointAtLength(railLen*(1-globalP));
+      railDot.setAttribute('cx', pt.x);
+      railDot.setAttribute('cy', pt.y);
+    }
+
+    bgLayers.forEach((elL,i)=>{
+      const d = sceneFloat - i;
+      const ad = Math.abs(d);
+      const op = bgOpacity(ad);
+      elL.style.opacity = op;
+      const pan = d*-46;
+      const scale = 1 + (0.22 - clamp(ad,0,0.55)*0.22);
+      elL.style.transform = `translate3d(0, ${pan}px, 0) scale(${scale})`;
+      elL.style.zIndex = String(50 - Math.round(ad*10));
+
+      const fgL = fgLayers[i];
+      if(fgL){
+        fgL.style.opacity = op;
+        fgL.style.transform = `translate3d(0, ${d*-92}px, 0) scale(${1 + (0.3 - clamp(ad,0,0.55)*0.3)})`;
+      }
+    });
+
+    textLayers.forEach((elT,i)=>{
+      const d = sceneFloat - i;
+      const ad = Math.abs(d);
+      const op = textOpacity(ad);
+      elT.style.opacity = op;
+      elT.style.zIndex = String(50 - Math.round(ad*10));
+      elT.style.transform = `translate3d(0, ${clamp(d,-1,1)*14}px, 0)`;
+      const isActive = i===activeIdx && ad < 0.42;
+      elT.classList.toggle('active', isActive);
+    });
+  }
+
+  let ticking = false;
+  function onScroll(){
+    if(!ticking){
+      ticking = true;
+      requestAnimationFrame(()=>{ update(); ticking = false; });
+    }
+  }
+
+  if(!prefersReduced){
+    window.addEventListener('scroll', onScroll, {passive:true});
+    window.addEventListener('resize', onScroll);
+    update();
+  }
+})();
+</script>
+</body>
+</html>
